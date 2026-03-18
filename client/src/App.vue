@@ -3,8 +3,9 @@
     <Sidebar
       @show-profile-details="showProfileDetails = true"
       @show-tasks="showTasks = true"
+      @update:collapsed="sidebarCollapsed = $event"
     />
-    <div class="main-wrapper">
+    <div class="main-wrapper" :style="{ marginLeft: sidebarCollapsed ? '56px' : '240px' }">
       <FilterBar />
       <main class="main-content">
         <router-view />
@@ -49,6 +50,7 @@ export default {
     const { currentUser } = useAuth()
     const showProfileDetails = ref(false)
     const showTasks = ref(false)
+    const sidebarCollapsed = ref(false)
     const apiTasks = ref([])
 
     // Merge mock tasks from currentUser with API tasks
@@ -121,6 +123,7 @@ export default {
     return {
       showProfileDetails,
       showTasks,
+      sidebarCollapsed,
       tasks,
       addTask,
       deleteTask,
@@ -157,8 +160,8 @@ body {
   flex-direction: column;
   overflow-y: auto;
   background: #f1f5f9;
-  /* Sidebar is position:fixed so we offset the content area */
-  margin-left: 240px;
+  /* margin-left is set dynamically via inline style to match sidebar width */
+  transition: margin-left 0.2s ease;
 }
 
 .main-content {
